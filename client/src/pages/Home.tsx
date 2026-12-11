@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { ArrowDown, ArrowRight, Check, ChevronDown, CircleCheck, LockKeyhole, Menu, Minus, Plus, ShieldCheck, Sparkles, X } from "lucide-react";
+import { ArrowDown, ArrowRight, CircleCheck, LockKeyhole, Menu, Minus, Plus, ShieldCheck, X } from "lucide-react";
 
-const checkoutUrl = "#checkout-placeholder";
+const checkoutUrl = "https://pay.hotmart.com/C108901457R";
 
 const benefits = [
   ["01", "Menos ruído mental", "Aprenda a tirar informação da cabeça e colocá-la em sistemas que você consegue consultar."],
@@ -21,9 +21,9 @@ const topics = [
 const faqs = [
   ["Para quem é este ebook?", "Para quem sente que recebe, guarda e decide coisas demais todos os dias — profissionais, estudantes, empreendedores, pais e qualquer pessoa buscando mais clareza."],
   ["Preciso ser uma pessoa desorganizada?", "Não. O ebook também é útil para quem já tem métodos, mas sente que eles não acompanham o volume de informação e responsabilidades da vida atual."],
-  ["Em qual formato vou receber?", "Placeholder editável: informe aqui o formato final do produto, como PDF, ePub ou acesso a uma área de membros."],
+  ["Em qual formato vou receber?", "Confira os detalhes do formato e da entrega diretamente na página oficial de pagamento antes de concluir a compra."],
   ["O conteúdo é prático ou teórico?", "A proposta combina ideias sobre memória, atenção e tomada de decisão com aplicações para casa, tempo, trabalho e vida social."],
-  ["Como funciona a garantia?", "Placeholder editável: substitua esta resposta pelo prazo e pelas condições reais da sua garantia antes de publicar."],
+  ["Como funciona a garantia?", "Antes de concluir a compra, confira na página oficial as condições e o prazo de garantia informados para esta oferta."],
 ];
 
 function scrollToCheckout() {
@@ -58,7 +58,7 @@ export default function Home() {
             <h1>Quando tudo<br /><em>pede atenção,</em><br />escolha o essencial.</h1>
             <p className="hero-lead">Uma leitura para organizar informação, proteger sua atenção e tomar decisões melhores em uma era de sobrecarga.</p>
             <div className="hero-actions"><a className="button button-bronze" href={checkoutUrl} onClick={(e) => { e.preventDefault(); scrollToCheckout(); }}>Quero pensar com clareza <ArrowRight size={17} /></a><a className="text-link light-link" href="#manifesto">Entenda a ideia <ArrowDown size={15} /></a></div>
-            <div className="hero-proof"><span><CircleCheck size={16} /> Leitura prática</span><span><CircleCheck size={16} /> Acesso imediato</span><span><CircleCheck size={16} /> Compra segura</span></div>
+            <div className="hero-proof"><span><CircleCheck size={16} /> Leitura prática</span><span><CircleCheck size={16} /> Confira a entrega no checkout</span></div>
           </div>
           <div className="hero-art" aria-label="Capa do ebook Mente Organizada">
             <div className="orbit orbit-one" /><div className="orbit orbit-two" />
@@ -84,9 +84,9 @@ export default function Home() {
 
         <section className="faq section-stone" id="faq"><div className="faq-layout"><div className="faq-title"><div className="section-label">Perguntas frequentes</div><h2>Antes de<br /><em>começar.</em></h2><p>Ainda tem alguma dúvida? Encontre aqui as respostas essenciais sobre a experiência.</p></div><div className="faq-list">{faqs.map(([question, answer], i) => <div className={openFaq === i ? "faq-item faq-open" : "faq-item"} key={question}><button onClick={() => setOpenFaq(openFaq === i ? null : i)} aria-expanded={openFaq === i}><span>{question}</span>{openFaq === i ? <Minus size={18} /> : <Plus size={18} />}</button>{openFaq === i && <p>{answer}</p>}</div>)}</div></div></section>
 
-        <section className="offer section-dark" id="checkout"><div className="offer-inner"><div className="offer-book"><img src="/mente-organizada-capa.png" alt="Capa do ebook Mente Organizada" /></div><div className="offer-copy"><div className="section-label gold-label">Seu próximo passo</div><h2>Mais espaço para<br /><em>pensar o que importa.</em></h2><p>Comece uma relação mais intencional com sua atenção, suas informações e seu tempo.</p><div className="price-box"><span>Preço especial de lançamento</span><strong>[ R$ XX,XX ]</strong><small>Pagamento único · acesso imediato</small></div><a className="button button-bronze full-button" href={checkoutUrl}>Quero o meu ebook <ArrowRight size={17} /></a><div className="secure-line"><LockKeyhole size={15} /> Link de checkout será inserido aqui</div></div></div></section>
+        <section className="offer section-dark" id="checkout"><div className="offer-inner"><div className="offer-book"><img src="/mente-organizada-capa.png" alt="Capa do ebook Mente Organizada" /></div><div className="offer-copy"><div className="section-label gold-label">Seu próximo passo</div><h2>Mais espaço para<br /><em>pensar o que importa.</em></h2><p>Comece uma relação mais intencional com sua atenção, suas informações e seu tempo.</p><div className="price-box"><span>Valor e condições da oferta</span><strong>Confira na Hotmart</strong><small>Preço, pagamento e entrega apresentados no checkout oficial.</small></div><a className="button button-bronze full-button" href={checkoutUrl}>Quero o meu ebook <ArrowRight size={17} /></a><div className="secure-line"><LockKeyhole size={15} /> Pagamento realizado na página oficial da Hotmart.</div></div></div></section>
 
-        <section className="guarantee section-cream"><div className="guarantee-icon"><ShieldCheck size={38} strokeWidth={1.2} /></div><div><div className="section-label">Compra sem pressão</div><h2>Você pode conhecer<br /><em>sem correr riscos.</em></h2><p>Se, por qualquer motivo, a leitura não fizer sentido para você, [ prazo e condições da garantia — placeholder ].</p></div></section>
+        <section className="guarantee section-cream"><div className="guarantee-icon"><ShieldCheck size={38} strokeWidth={1.2} /></div><div><div className="section-label">Compra sem pressão</div><h2>Você pode conhecer<br /><em>sem correr riscos.</em></h2><p>Antes de concluir a compra, consulte na página oficial da Hotmart o prazo e as condições de garantia aplicáveis a esta oferta.</p></div></section>
       </main>
       <footer className="footer"><a className="wordmark footer-mark" href="#top"><span className="wordmark-mark">MO</span><span>Mente<br />Organizada</span></a><span>© 2026 · Conteúdo e oferta em construção</span><a href="#top" className="back-top">Voltar ao topo ↑</a></footer>
     </div>
